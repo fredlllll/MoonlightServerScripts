@@ -77,7 +77,9 @@ namespace MoonlightDashboard.Lib
 
         public void Dispose()
         {
-            _timer?.Dispose();
+            using var waitHandle = new ManualResetEvent(false);
+            _timer?.Dispose(waitHandle);
+            waitHandle.WaitOne();
             _parentRegistration.Unregister();
             _cts?.Dispose();
         }

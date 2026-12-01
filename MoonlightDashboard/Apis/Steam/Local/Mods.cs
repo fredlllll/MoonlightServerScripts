@@ -58,7 +58,7 @@ namespace MoonlightDashboard.Apis.Steam.Local
                 else
                 {
                     // Match Python KeyError catch: log warning (console here) and return ID
-                    Console.WriteLine($"Warning: Unexpected JSON structure for mod {modId}. Raw: {responseString}");
+                    Console.WriteLine($"Warning: Unexpected JSON structure when fetching name of mod {modId}, returning \"{modId}\" instead. Raw: {responseString}");
                     return modId;
                 }
             }
